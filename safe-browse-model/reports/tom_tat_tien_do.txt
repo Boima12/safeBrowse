@@ -1,0 +1,14 @@
+TÓM TẮT ĐỂ BÁO CÁO TIẾN ĐỘ
+
+Nhóm đã làm xong mô hình nền cho phần nhận diện chữ, chưa làm extension.
+
+Bài toán: phân loại một đoạn tiếng Việt thành CLEAN (bình thường), OFFENSIVE (thô tục), HATE (thù ghét). Extension sau này làm mờ khi kết quả khác CLEAN.
+Dữ liệu: UIT-ViHSD, train 24,046 câu, validation 2,672, test 6,680.
+Mô hình: TF-IDF (word 1-2 gram + char 3-5 gram) và Logistic Regression, class_weight=balanced. C=4.0 chọn theo macro-F1 validation.
+Kết quả trên test (chấm một lần): macro-F1 0.636, accuracy 0.844.
+F1 từng lớp: CLEAN 0.922, OFFENSIVE 0.427, HATE 0.561.
+Phát hiện độc hại dạng nhị phân trên test: precision 0.603, recall 0.729, F1 0.660.
+Mô hình lưu tại models/toxic_clf.joblib. Hàm predict trả label, harmful_score và should_blur.
+
+Việc tiếp theo: fine-tune PhoBERT để vượt baseline này, viết API nội bộ, rồi content script trên trình duyệt mới gọi API để làm mờ.
+Ước lượng tiến độ cả đồ án: khoảng 15% (đã chốt bài toán, dữ liệu, baseline và hợp đồng đầu ra). Phần extension và mô hình transformer vẫn chưa làm.
