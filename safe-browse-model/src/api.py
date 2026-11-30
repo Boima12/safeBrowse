@@ -6,7 +6,7 @@ import joblib
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
-MODEL_PATH = Path(__file__).resolve().parents[1] / "models" / "toxic_clf.joblib"
+MODEL_PATH = Path(__file__).resolve().parents[1] / "models" / "toxicTextFilter_clf.joblib"
 MAX_BATCH_SIZE = 32
 MAX_TEXT_LENGTH = 2000
 

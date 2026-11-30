@@ -20,5 +20,5 @@
     "f1": 0.6597
   },
   "train_test_exact_overlap": 782,
-  "model_path": "models/toxic_clf.joblib"
+  "model_path": "models/toxicTextFilter_clf.joblib"
 }
