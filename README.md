@@ -1,4 +1,4 @@
-# Model Phân biệt ngôn từ không lành mạnh và Extension
+# Models nhận dạng nội dung không lành mạnh và Extension làm mờ
 
 
 ## (Quan trọng) Setup lần đầu sau khi clone:
@@ -11,7 +11,7 @@ python -m pip install -r requirements.txt
 <br><br>
 
 ## Load Extension vào browser (Hiện tại chỉ hỗ trợ cho Chrome)
-1. mở Chrome, nhập "chrome://extensions/" vào địa chỉ tìm kiếm, và nhấn vào nút "Tải tiện ích đã giải nén" <br>
+1. mở Chrome, nhập `chrome://extensions/` vào địa chỉ tìm kiếm, và nhấn vào nút "Tải tiện ích đã giải nén" <br>
 ![anh1](/docs/anh1.png)
 <br><br>
 
