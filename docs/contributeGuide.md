@@ -12,6 +12,15 @@
 <br><br>
 
 
+## Cách cập nhật branch main mới nhất từ GitHub về máy local của mình
+```cmd
+git checkout main
+git fetch --all --prune
+git pull origin main
+```
+<br><br>
+
+
 ## Các lệnh thông dụng khi làm việc với python venv
 > Mục này không phải guide, không chạy từng bước, đây chỉ là tài liệu tham khảo
 
