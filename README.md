@@ -5,7 +5,7 @@
 
 
 ## (Quan trọng) Setup lần đầu sau khi clone:
-1. Tải các requirements cho venv của model
+1. Tải các requirements cho venv của model (khuyên dùng wifi đừng dùng 3G/4G/5G)
 ```cmd
 cd safe-browse-model
 myvenv\Scripts\activate
@@ -45,5 +45,6 @@ safe-browse-model/
 | :--- | :--- |
 | [runGuide.md](docs/runGuide.md) | File hướng dẫn chạy |
 | [contributeGuide.md](docs/contributeGuide.md) | Đọc file này trước khi bắt tay vào làm code (or vibe) |
+| [underlying.md](docs/underlying.md) | Cách extension giao tiếp với backend models (AI viết) |
 
 <br><br>

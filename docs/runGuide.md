@@ -15,20 +15,26 @@
 
 
 ## Hướng dẫn chạy local
-1. Khởi chạy backend model <br>
+1. Terminal 1, khởi chạy backend model phân biệt ngôn từ<br>
 ```cmd
 cd safe-browse-model
 myvenv\Scripts\activate     # nếu myvenv chưa active
 python -m uvicorn src.api_toxicText:app --host 127.0.0.1 --port 8000
+```
+> kiểm tra bằng http://127.0.0.1:8000/health, nếu ra JSON như trong ảnh thì OK
+![anhJson_text](/docs/anhJson_text.png)
 
+<br><br>
 
-
+2. Terminal 2, khởi chạy backend model phân biệt hình ảnh<br>
+```cmd
+cd safe-browse-model
+myvenv\Scripts\activate     # nếu myvenv chưa active
 python -m uvicorn src.api_toxicImage:app --host 127.0.0.1 --port 8001
 ```
-<br>
+> kiểm tra bằng http://127.0.0.1:8001/health, nếu ra JSON như trong ảnh thì OK
+![anhJson_image](/docs/anhJson_image.png)
 
-2. (OPTIONAL) Có thể kiểm tra bằng http://127.0.0.1:8000/health, nếu ra JSON như trong ảnh thì backend model đang chạy<br>
-![anhJson](/docs/anhJson.png)
-
-Xong, chừ có thể browse web an toàn với SafeBrowse Extension
 <br><br>
+
+tắt thì cứ `Ctrl + C` tại terminal
