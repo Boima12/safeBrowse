@@ -1,10 +1,15 @@
 {
     "manifest_version": 3,
     "name": "SafeBrowse AI Extension",
-    "version": "1.0",
+    "version": "1.2",
     "description": "Tiện ích mờ nội dung độc hại sử dụng AI",
     "permissions": [],
-    "host_permissions": ["http://127.0.0.1:8000/*"],
+    "host_permissions": [
+        "http://127.0.0.1:8000/*",
+        "http://127.0.0.1:8001/*",
+        "http://*/*",
+        "https://*/*"
+    ],
     "background": {
         "service_worker": "background.js"
     },

@@ -7,3 +7,7 @@ joblib>=1.4
 ipykernel>=6.29
 fastapi>=0.115
 uvicorn>=0.30
+torch>=2.6
+torchvision>=0.21
+python-multipart>=0.0.20
+onnx>=1.16

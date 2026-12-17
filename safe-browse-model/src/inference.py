@@ -29,6 +29,7 @@ class ToxicTextClassifier:
         harmful_score = float(1.0 - proba_map.get(0, 0.0))
         return {
             "text": text,
+            
             "cleaned": cleaned,
             "label_id": label_id,
             "label": self.labels[label_id],

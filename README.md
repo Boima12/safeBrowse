@@ -1,8 +1,11 @@
-# Model Phân biệt ngôn từ không lành mạnh và Extension
+# Models phân biệt nội dung không lành mạnh và Extension làm mờ
+> **Tất cả những gì viết trong file này người viết, AI không chỉnh sửa file này**
+
+<br><br>
 
 
 ## (Quan trọng) Setup lần đầu sau khi clone:
-1. Tải các requirements cho venv của model
+1. Tải các requirements cho venv của model (khuyên dùng wifi đừng dùng 3G/4G/5G)
 ```cmd
 cd safe-browse-model
 myvenv\Scripts\activate
@@ -10,32 +13,38 @@ python -m pip install -r requirements.txt
 ```
 <br><br>
 
-## Load Extension vào browser (Hiện tại chỉ hỗ trợ cho Chrome)
-1. mở Chrome, nhập "chrome://extensions/" vào địa chỉ tìm kiếm, và nhấn vào nút "Tải tiện ích đã giải nén" <br>
-![anh1](/docs/anh1.png)
+2. Giải nén `data.zip` và bỏ vào `safe-browse-model` như hình ảnh
+> file `data.zip` chỉ lưu hành nội bộ!
+![setup1.png](/docs/setup1.png)
+![setup2.png](/docs/setup2.png)
 <br><br>
 
-2. tìm chọn folder `safe-browse-extension` <br>
-![anh2_1](/docs/anh2_1.png)
-<br><br>
-
-3. ra được như ri là ok <br>
-![anh2_2](/docs/anh2_2.png)
-<br><br>
-
+3. `chạy safe-browse-model\checkProject.ipynb` kiểm tra <br>
+[checkProject.ipynb](safe-browse-model\checkProject.ipynb)
+(bấm "Open in notebook editor" nếu hiển thị xml)
 <br><br>
 
 
-## Hướng dẫn chạy local
-1. Khởi chạy backend model <br>
-```cmd
-cd safe-browse-model
-myvenv\Scripts\activate     # nếu myvenv chưa active
-python -m uvicorn src.api:app --host 127.0.0.1 --port 8000
+## Project file structure (file chính)
+
+```text
+safe-browse-model/
+├── textFilterModel.ipynb          # file .ipynb trọn bộ để build model phân biệt ngôn từ
+├── imageFilterModel.ipynb         # file .ipynb trọn bộ để build model phân biệt hình ảnh
+├── imageDataProcess.ipynb         # file .ipynb trọn bộ để xây dựng image_manifest.csv từ thư mục raw
+└── data/
+    └── image_filter/
+        ├── image_manifest.csv
+        └── raw/
 ```
-<br>
+<br><br>
 
-2. (OPTIONAL) Có thể kiểm tra bằng http://127.0.0.1:8000/health, nếu ra JSON như trong ảnh thì backend model đang chạy<br>
-![anhJson](/docs/anhJson.png)
 
-Xong, chừ có thể browse web an toàn với SafeBrowse Extension
+## Đọc các file tài liệu liên quan:
+| File tài liệu | Mô tả |
+| :--- | :--- |
+| [runGuide.md](docs/runGuide.md) | File hướng dẫn chạy |
+| [contributeGuide.md](docs/contributeGuide.md) | Đọc file này trước khi bắt tay vào làm code (or vibe) |
+| [underlying.md](docs/underlying.md) | Cách extension giao tiếp với backend models (AI viết) |
+
+<br><br>
