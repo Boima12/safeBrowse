@@ -8,7 +8,7 @@
 <br><br>
 
 3. ra được như ri là ok <br>
-![anh2_2](/docs/anh2_2.png)
+![anh2_2_new](/docs/anh2_2_new.png)
 <br><br>
 
 <br><br>

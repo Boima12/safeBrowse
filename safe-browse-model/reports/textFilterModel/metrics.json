@@ -1,24 +1,139 @@
 {
-  "dataset": "UIT-ViHSD",
-  "source": "https://huggingface.co/datasets/ura-hcmut/UIT-ViHSD",
-  "n_train": 24046,
-  "n_validation": 2672,
-  "n_test": 6680,
-  "best_C": 4.0,
-  "validation_macro_f1": 0.643,
-  "test_accuracy": 0.8445,
-  "test_macro_f1": 0.6364,
-  "test_weighted_f1": 0.8516,
+  "dataset": "text_manifest.csv",
+  "sources": [
+    "https://github.com/tiennho2608/ViCM",
+    "https://huggingface.co/datasets/ura-hcmut/UIT-ViHSD"
+  ],
+  "n_train": 24548,
+  "n_validation": 3032,
+  "n_test": 7527,
+  "best_model": "LogisticRegression (C=8.0, balanced)",
+  "best_threshold": 0.6,
+  "validation_macro_f1": 0.6445,
+  "test_accuracy": 0.8367,
+  "test_macro_f1": 0.6394,
+  "test_weighted_f1": 0.8405,
   "test_f1_per_class": {
-    "CLEAN": 0.9216,
-    "OFFENSIVE": 0.4266,
-    "HATE": 0.561
+    "CLEAN": 0.92,
+    "OFFENSIVE": 0.3835,
+    "HATE": 0.6148
   },
   "test_binary_harmful": {
-    "precision": 0.6026,
-    "recall": 0.7288,
-    "f1": 0.6597
+    "precision": 0.6842,
+    "recall": 0.7494,
+    "f1": 0.7153,
+    "pr_auc": 0.8087,
+    "roc_auc": 0.9247
   },
-  "train_test_exact_overlap": 782,
-  "model_path": "models/toxicTextFilter_clf.joblib"
+  "test_binary_at_best_threshold": {
+    "threshold": 0.6,
+    "precision": 0.7144,
+    "recall": 0.7253,
+    "f1": 0.7198
+  },
+  "train_test_exact_overlap": 0,
+  "model_size_mb": 2.93,
+  "model_path": "models/toxicTextFilter_clf.joblib",
+  "classifier_comparison": [
+    {
+      "Mô hình": "LogisticRegression (C=8.0, balanced)",
+      "Val Macro-F1": 0.6445,
+      "Train Macro-F1": 0.9676,
+      "Val Acc": 0.8318,
+      "F1 CLEAN": 0.9206,
+      "F1 OFFENSIVE": 0.3966,
+      "F1 HATE": 0.6164,
+      "Val Binary F1": 0.7423,
+      "Val PR-AUC": 0.8323,
+      "Train (s)": 10.0,
+      "Infer ms/1k": 94.9
+    },
+    {
+      "Mô hình": "SGDClassifier (log_loss, balanced)",
+      "Val Macro-F1": 0.6439,
+      "Train Macro-F1": 0.9606,
+      "Val Acc": 0.8466,
+      "F1 CLEAN": 0.9302,
+      "F1 OFFENSIVE": 0.3762,
+      "F1 HATE": 0.6251,
+      "Val Binary F1": 0.7491,
+      "Val PR-AUC": 0.8332,
+      "Train (s)": 6.5,
+      "Infer ms/1k": 153.5
+    },
+    {
+      "Mô hình": "LinearSVC + Calibrated (C=0.5, balanced)",
+      "Val Macro-F1": 0.5825,
+      "Train Macro-F1": 0.8231,
+      "Val Acc": 0.8539,
+      "F1 CLEAN": 0.9299,
+      "F1 OFFENSIVE": 0.1864,
+      "F1 HATE": 0.6313,
+      "Val Binary F1": 0.6933,
+      "Val PR-AUC": 0.8347,
+      "Train (s)": 8.4,
+      "Infer ms/1k": 101.2
+    },
+    {
+      "Mô hình": "MultinomialNB (alpha=0.5)",
+      "Val Macro-F1": 0.5583,
+      "Train Macro-F1": 0.6632,
+      "Val Acc": 0.8387,
+      "F1 CLEAN": 0.9218,
+      "F1 OFFENSIVE": 0.1445,
+      "F1 HATE": 0.6088,
+      "Val Binary F1": 0.6891,
+      "Val PR-AUC": 0.7834,
+      "Train (s)": 4.8,
+      "Infer ms/1k": 104.7
+    },
+    {
+      "Mô hình": "ComplementNB (alpha=0.5)",
+      "Val Macro-F1": 0.5502,
+      "Train Macro-F1": 0.7027,
+      "Val Acc": 0.7856,
+      "F1 CLEAN": 0.8878,
+      "F1 OFFENSIVE": 0.1951,
+      "F1 HATE": 0.5677,
+      "Val Binary F1": 0.6744,
+      "Val PR-AUC": 0.7775,
+      "Train (s)": 5.0,
+      "Infer ms/1k": 97.1
+    },
+    {
+      "Mô hình": "Dummy (Most Frequent)",
+      "Val Macro-F1": 0.2917,
+      "Train Macro-F1": 0.2923,
+      "Val Acc": 0.7777,
+      "F1 CLEAN": 0.875,
+      "F1 OFFENSIVE": 0.0,
+      "F1 HATE": 0.0,
+      "Val Binary F1": 0.0,
+      "Val PR-AUC": 0.2223,
+      "Train (s)": 5.4,
+      "Infer ms/1k": 100.4
+    }
+  ],
+  "per_source_test": [
+    {
+      "Nguồn dữ liệu": "https://huggingface.co/datasets/ura-hcmut/UIT-ViHSD",
+      "Số câu test": 6442,
+      "Accuracy": 0.8384,
+      "Macro-F1": 0.625,
+      "F1 CLEAN": 0.9187,
+      "F1 OFFENSIVE": 0.4091,
+      "F1 HATE": 0.5472,
+      "Binary F1": 0.6525
+    },
+    {
+      "Nguồn dữ liệu": "https://github.com/tiennho2608/ViCM",
+      "Số câu test": 1085,
+      "Accuracy": 0.8267,
+      "Macro-F1": 0.6368,
+      "F1 CLEAN": 0.9306,
+      "F1 OFFENSIVE": 0.2207,
+      "F1 HATE": 0.7591,
+      "Binary F1": 0.8941
+    }
+  ]
 }
