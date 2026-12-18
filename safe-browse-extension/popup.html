@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SafeBrowse AI</title>
+    <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="brand">
+                <div class="logo" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        <path d="M9 12l2 2 4-4"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1>SafeBrowse AI</h1>
+                    <p class="subtitle">Bảo vệ nội dung web theo thời gian thực</p>
+                </div>
+            </div>
+        </header>
+
+        <section class="card">
+            <div class="setting-row">
+                <div class="setting-info">
+                    <label for="blurAllToggle" class="setting-title">Làm mờ toàn bộ ảnh ban đầu</label>
+                    <p class="setting-desc">Che mọi ảnh ngay khi tải trang, chỉ bỏ làm mờ sau khi AI xác nhận an toàn.</p>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="blurAllToggle" checked />
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="section-header">
+                <span class="setting-title">Mức độ làm mờ (Blur)</span>
+                <span id="thresholdBadge" class="badge">&gt; 50%</span>
+            </div>
+            <div class="level-group" role="radiogroup" aria-label="Mức độ làm mờ">
+                <label class="level-option" data-level="light">
+                    <input type="radio" name="blurLevel" value="light" />
+                    <div class="level-content">
+                        <div class="level-top">
+                            <span class="level-name">Nhẹ</span>
+                            <span class="level-tag">harmful &gt; 70%</span>
+                        </div>
+                        <p class="level-desc">Dễ tính — chỉ làm mờ nội dung có mức độ độc hại cao.</p>
+                    </div>
+                </label>
+
+                <label class="level-option" data-level="medium">
+                    <input type="radio" name="blurLevel" value="medium" checked />
+                    <div class="level-content">
+                        <div class="level-top">
+                            <span class="level-name">Vừa</span>
+                            <span class="level-tag">harmful &gt; 50%</span>
+                        </div>
+                        <p class="level-desc">Cân bằng — lọc hiệu quả và hạn chế làm mờ nhầm.</p>
+                    </div>
+                </label>
+
+                <label class="level-option" data-level="strong">
+                    <input type="radio" name="blurLevel" value="strong" />
+                    <div class="level-content">
+                        <div class="level-top">
+                            <span class="level-name">Mạnh</span>
+                            <span class="level-tag">harmful &gt; 30%</span>
+                        </div>
+                        <p class="level-desc">Kỹ tính — làm mờ sớm nội dung có dấu hiệu nhạy cảm/độc hại.</p>
+                    </div>
+                </label>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <div class="status-pills">
+                <span class="pill" id="textApiPill">
+                    <span class="dot"></span> Text AI
+                </span>
+                <span class="pill" id="imageApiPill">
+                    <span class="dot"></span> Image AI
+                </span>
+            </div>
+            <span id="saveToast" class="save-toast" aria-live="polite"></span>
+        </footer>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

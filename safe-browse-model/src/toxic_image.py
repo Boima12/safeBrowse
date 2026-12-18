@@ -57,6 +57,7 @@ class ToxicImageClassifier:
             probabilities = torch.softmax(self.model(tensor), dim=1)[0].cpu().tolist()
 
         label_id = max(range(len(probabilities)), key=probabilities.__getitem__)
+        harmful_score = round(float(1.0 - probabilities[0]), 4)
         return {
             "label_id": label_id,
             "label": CLASS_NAMES[label_id],
@@ -64,5 +65,6 @@ class ToxicImageClassifier:
                 name: round(float(probabilities[index]), 4)
                 for index, name in enumerate(CLASS_NAMES)
             },
+            "harmful_score": harmful_score,
             "should_blur": label_id != 0,
         }

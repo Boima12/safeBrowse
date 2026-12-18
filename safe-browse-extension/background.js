@@ -1,10 +1,32 @@
-const TEXT_PREDICT_URL = "http://127.0.0.1:8000/predict";
-const IMAGE_PREDICT_URL = "http://127.0.0.1:8001/predict";
+const TEXT_API_BASE = "http://127.0.0.1:8000";
+const IMAGE_API_BASE = "http://127.0.0.1:8001";
+const TEXT_PREDICT_URL = `${TEXT_API_BASE}/predict`;
+const IMAGE_PREDICT_URL = `${IMAGE_API_BASE}/predict`;
 const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
 const MAX_CACHE_ENTRIES = 500;
 const SUPPORTED_IMAGE_MIMES = new Set(["image/jpeg", "image/png", "image/webp", "image/bmp"]);
 
+const DEFAULT_SETTINGS = {
+    blurAllImagesAtStart: true,
+    blurLevel: "medium"
+};
+
 const imagePredictionCache = new Map();
+
+chrome.runtime.onInstalled.addListener(() => {
+    chrome.storage.sync.get(DEFAULT_SETTINGS, stored => {
+        chrome.storage.sync.set({
+            blurAllImagesAtStart:
+                typeof stored.blurAllImagesAtStart === "boolean"
+                    ? stored.blurAllImagesAtStart
+                    : DEFAULT_SETTINGS.blurAllImagesAtStart,
+            blurLevel:
+                typeof stored.blurLevel === "string"
+                    ? stored.blurLevel
+                    : DEFAULT_SETTINGS.blurLevel
+        });
+    });
+});
 
 function cacheImagePrediction(url, prediction) {
     if (imagePredictionCache.size >= MAX_CACHE_ENTRIES) {
@@ -77,9 +99,29 @@ async function predictImage(imageUrl) {
     return { prediction: body.prediction };
 }
 
+async function checkApiHealth(baseUrl) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 2500);
+    try {
+        const res = await fetch(`${baseUrl}/health`, { signal: controller.signal });
+        return res.ok;
+    } catch {
+        return false;
+    } finally {
+        clearTimeout(timer);
+    }
+}
+
 chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
     if (!message) {
         return false;
+    }
+
+    if (message.type === "SAFE_BROWSE_HEALTH") {
+        Promise.all([checkApiHealth(TEXT_API_BASE), checkApiHealth(IMAGE_API_BASE)])
+            .then(([textOk, imageOk]) => sendResponse({ textOk, imageOk }))
+            .catch(() => sendResponse({ textOk: false, imageOk: false }));
+        return true;
     }
 
     if (message.type === "SAFE_BROWSE_PREDICT") {
